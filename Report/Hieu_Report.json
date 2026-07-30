@@ -1,0 +1,235 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 5,
+    "passes": 5,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-07-29T07:01:47.828Z",
+    "end": "2026-07-29T07:01:55.089Z",
+    "duration": 7261,
+    "testsRegistered": 5,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "bacea527-8b04-4f57-9fa3-d7210b345102",
+      "title": "",
+      "fullFile": "C:\\Users\\admin\\Documents\\SELENIUMDEMO\\tests\\admission.spec.js",
+      "file": "\\tests\\admission.spec.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "08ad8416-7b34-4944-9efd-f2b4278e1b61",
+          "title": "Test Suite: Tra cứu kết quả tuyển sinh",
+          "fullFile": "C:\\Users\\admin\\Documents\\SELENIUMDEMO\\tests\\admission.spec.js",
+          "file": "\\tests\\admission.spec.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Test Suite: Tra cứu kết quả tuyển sinh\"",
+              "fullTitle": "Test Suite: Tra cứu kết quả tuyển sinh \"before all\" hook in \"Test Suite: Tra cứu kết quả tuyển sinh\"",
+              "timedOut": false,
+              "duration": 988,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder().forBrowser(\"chrome\").build();",
+              "err": {},
+              "uuid": "b6ad021a-a192-4699-b8f7-6341bdc5a967",
+              "parentUUID": "08ad8416-7b34-4944-9efd-f2b4278e1b61",
+              "isHook": true,
+              "skipped": false
+            },
+            {
+              "title": "\"before each\" hook in \"Test Suite: Tra cứu kết quả tuyển sinh\"",
+              "fullTitle": "Test Suite: Tra cứu kết quả tuyển sinh \"before each\" hook in \"Test Suite: Tra cứu kết quả tuyển sinh\"",
+              "timedOut": false,
+              "duration": 281,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(url);",
+              "err": {},
+              "uuid": "644b80f6-6fc0-4376-ac73-1d5d453608c3",
+              "parentUUID": "08ad8416-7b34-4944-9efd-f2b4278e1b61",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Test Suite: Tra cứu kết quả tuyển sinh\"",
+              "fullTitle": "Test Suite: Tra cứu kết quả tuyển sinh \"after all\" hook in \"Test Suite: Tra cứu kết quả tuyển sinh\"",
+              "timedOut": false,
+              "duration": 108,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "257af132-3249-46d2-b883-42e4eb61efc2",
+              "parentUUID": "08ad8416-7b34-4944-9efd-f2b4278e1b61",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "TC1: Nhập đúng chuẩn tất cả các field (Dùng tài khoản mẫu đầu tiên)",
+              "fullTitle": "Test Suite: Tra cứu kết quả tuyển sinh TC1: Nhập đúng chuẩn tất cả các field (Dùng tài khoản mẫu đầu tiên)",
+              "timedOut": false,
+              "duration": 838,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await fillForm(baseAccount.cccd, baseAccount.dob, baseAccount.captcha);\n\ntry {\n    const result = await driver.wait(until.elementLocated(locators.resultArea), 5000);\n    await driver.wait(until.elementIsVisible(result), 5000); \n    assert.ok(true, \"Hiển thị kết quả tra cứu thành công.\");\n} catch (error) {\n    assert.fail(`Không hiển thị vùng kết quả tra cứu khi nhập CCCD hợp lệ: ${baseAccount.cccd}`);\n}",
+              "err": {},
+              "uuid": "15238ece-dfdb-422d-bf22-d81bc71658a7",
+              "parentUUID": "08ad8416-7b34-4944-9efd-f2b4278e1b61",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC2: Nhập CCCD gồm có 5 chữ số bất kỳ",
+              "fullTitle": "Test Suite: Tra cứu kết quả tuyển sinh TC2: Nhập CCCD gồm có 5 chữ số bất kỳ",
+              "timedOut": false,
+              "duration": 537,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await fillForm(invalidCCCD_5digits, baseAccount.dob, baseAccount.captcha);\n\nconst errorElement = await driver.wait(until.elementLocated(locators.cccdError), 5000);\nawait driver.wait(until.elementIsVisible(errorElement), 5000); \nconst errorText = await errorElement.getText();\nassert.ok(errorText.length > 0, \"Hệ thống không hiển thị thông báo lỗi khi nhập CCCD có 5 chữ số.\");",
+              "err": {},
+              "uuid": "949dac34-49e5-4c61-be21-d6b2743af4d2",
+              "parentUUID": "08ad8416-7b34-4944-9efd-f2b4278e1b61",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC3: Nhập CCCD gồm có 14 chữ số bất kỳ",
+              "fullTitle": "Test Suite: Tra cứu kết quả tuyển sinh TC3: Nhập CCCD gồm có 14 chữ số bất kỳ",
+              "timedOut": false,
+              "duration": 553,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await fillForm(invalidCCCD_14digits, baseAccount.dob, baseAccount.captcha);\n\nconst errorElement = await driver.wait(until.elementLocated(locators.cccdError), 5000);\nawait driver.wait(until.elementIsVisible(errorElement), 5000);\nconst errorText = await errorElement.getText();\nassert.ok(errorText.length > 0, \"Hệ thống không hiển thị thông báo lỗi khi nhập CCCD có 14 chữ số.\");",
+              "err": {},
+              "uuid": "8247e5b6-b1d9-4aaa-becd-20589f1fe46c",
+              "parentUUID": "08ad8416-7b34-4944-9efd-f2b4278e1b61",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC4: Ngày sinh bất kỳ khác với ngày sinh của tài khoản mẫu",
+              "fullTitle": "Test Suite: Tra cứu kết quả tuyển sinh TC4: Ngày sinh bất kỳ khác với ngày sinh của tài khoản mẫu",
+              "timedOut": false,
+              "duration": 855,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await fillForm(baseAccount.cccd, invalidDOB, baseAccount.captcha);\n\nconst errorElement = await driver.wait(until.elementLocated(locators.dobError), 5000);\nawait driver.wait(until.elementIsVisible(errorElement), 5000);\nconst errorText = await errorElement.getText();\nassert.ok(errorText.length > 0, \"Hệ thống không hiển thị thông báo lỗi khi nhập sai ngày sinh.\");",
+              "err": {},
+              "uuid": "8444cdc9-b4c7-4831-823d-f8544e50d41a",
+              "parentUUID": "08ad8416-7b34-4944-9efd-f2b4278e1b61",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "TC5: Mã xác thực bất kỳ khác với mã xác thực của tài khoản mẫu",
+              "fullTitle": "Test Suite: Tra cứu kết quả tuyển sinh TC5: Mã xác thực bất kỳ khác với mã xác thực của tài khoản mẫu",
+              "timedOut": false,
+              "duration": 708,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await fillForm(baseAccount.cccd, baseAccount.dob, invalidCaptcha);\n\nconst errorElement = await driver.wait(until.elementLocated(locators.captchaError), 5000);\nawait driver.wait(until.elementIsVisible(errorElement), 5000);\nconst errorText = await errorElement.getText();\nassert.ok(errorText.length > 0, \"Hệ thống không hiển thị thông báo lỗi khi nhập sai mã xác thực.\");",
+              "err": {},
+              "uuid": "a7907c14-a88f-4eeb-873c-072b1a457e8a",
+              "parentUUID": "08ad8416-7b34-4944-9efd-f2b4278e1b61",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "15238ece-dfdb-422d-bf22-d81bc71658a7",
+            "949dac34-49e5-4c61-be21-d6b2743af4d2",
+            "8247e5b6-b1d9-4aaa-becd-20589f1fe46c",
+            "8444cdc9-b4c7-4831-823d-f8544e50d41a",
+            "a7907c14-a88f-4eeb-873c-072b1a457e8a"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 3491,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 30000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.6"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "Hieu_Report",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "Report",
+        "reportFilename": "Hieu_Report"
+      },
+      "version": "6.3.2"
+    }
+  }
+}
